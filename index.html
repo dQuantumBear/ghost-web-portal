@@ -813,23 +813,7 @@
 </head>
 <body>
 
-    <!-- BETA TESTER SIGNUP MODAL -->
-    <div id="betaModal" class="beta-modal-overlay">
-        <div class="beta-modal-content">
-            <div class="beta-modal-header">
-                <h2>🔴 CLOSED BETA TESTING IN PROGRESS... 🔴</h2>
-            </div>
-            <div class="beta-modal-body">
-                <p>StateZer0 is currently undergoing official closed Beta Testing across 178 countries and regions.</p>
-                <div class="beta-counter-box">
-                    <span id="betaDaysCount" class="beta-counter-number">14</span>
-                    <div class="beta-counter-label">DAYS TO GO</div>
-                </div>
-                <p><b>Contact:</b> <a href="mailto:grizmiboo@gmail.com">grizmiboo@gmail.com</a></p>
-                <button id="closeBetaModal" class="beta-close-btn">✓ I ACKNOWLEDGE</button>
-            </div>
-        </div>
-    </div>
+
 
     <div class="menu-container">
         <img src="/public/menu_icon.png" alt="Menu" class="menu-icon">
@@ -883,14 +867,14 @@
                 <div class="outburst-layer" id="burst"></div>
             </div>
         </div>
-        <p class="tagline">v76.0.0-STABLE | Engineered for Privacy</p>
-        <p style="text-align: center; font-size: 0.8em; opacity: 0.7; margin-top: 10px;">Updated: October 14, 2026</p>
+        <p class="tagline">v5.0.0-PRODUCTION | Engineered for Privacy</p>
+        <p style="text-align: center; font-size: 0.8em; opacity: 0.7; margin-top: 10px;">Updated: November 26, 2026</p>
 
         <div>
             <a href="https://glokta1991.github.io/legal-docs/white_paper.html" class="ghost-btn">EXPLORE THE ARCHITECTURE</a>
             <div class="signature-creator" style="margin-top: 15px; font-size: 0.85em; color: var(--ghost-cream); opacity: 0.8; line-height: 1.5; padding: 0 10px;">
                 Created, financed and designed by <span class="highlight">dQuantumBear</span><br>
-                Contact: <span class="highlight" style="word-break: break-all;">grizmiboo@gmail.com</span>
+                Contact: <span class="highlight" style="word-break: break-all;">statezer0@proton.me</span>
             </div>
         </div>
     </header>
@@ -1003,7 +987,7 @@
             </div>
 
             <h3 style="color: var(--ghost-neon-green); text-transform: uppercase; font-size: 1.1em; margin-top: 25px; border-bottom: 1px solid var(--ghost-dark-green); padding-bottom: 8px;">NO PHONE NUMBERS. NO EMAIL. MINIMIZED METADATA.</h3>
-            <p>Mainstream apps build central social graphs by harvesting your contact list and binding your identity to a SIM card. StateZerØ does not require a phone number, email, or real name. Contact discovery uses single-use invite codes and mutual-consent requests, not address-book uploads. Transit payloads are retained only as long as operationally necessary: delivered messages up to 24 hours, acknowledged messages immediately, undelivered up to 72 hours. Stored routing identifiers are blinded where possible, and searchable fields are hashed. Public discoverability is off by default.</p>
+            <p>Mainstream apps build central social graphs by harvesting your contact list and binding your identity to a SIM card. StateZerØ does not require a phone number, email, or real name. Contact discovery uses single-use invite codes and mutual-consent requests, not address-book uploads. Transit payloads are retained only as long as operationally necessary: delivered messages up to 24 hours, acknowledged messages immediately, undelivered up to 7 days. Stored routing identifiers are blinded where possible, and searchable fields are hashed. Public discoverability is off by default.</p>
         </section>
 
         <section>
@@ -1082,7 +1066,7 @@
             <ul>
                 <li><span class="highlight">Sonar / Ghost Mode (Network Invisibility):</span> Toggles a server-side stealth status and masks socket-layer presence to appear "Offline" (Red Dot). Users can send and receive messages without broadcasting online presence.</li>
                 <li><span class="highlight">Blacklist Quarantine Shield:</span> Blocked contacts are stored locally; messages from blocked senders are dropped inside the app before they reach your chat history.</li>
-                <li><span class="highlight">Time-Limited Relay Storage:</span> Delivered payloads are retained up to 24 hours; acknowledged payloads are deleted immediately; undelivered transit data is automatically deleted after 72 hours.</li>
+                <li><span class="highlight">Time-Limited Relay Storage:</span> Delivered payloads are retained up to 24 hours; acknowledged payloads are deleted immediately; undelivered transit data is automatically deleted after 7 days.</li>
                 <li><span class="highlight">Silent Session Repair:</span> If the Olm signaling state becomes desynchronized, the background engine attempts an automated session repair handshake without requiring user intervention.</li>
             </ul>
         </section>
@@ -1209,56 +1193,6 @@
     </footer>
 
     <script>
-        // BETA MODAL - Auto-show after 3 seconds
-        document.addEventListener('DOMContentLoaded', function() {
-            const betaModal = document.getElementById('betaModal');
-            const closeBetaBtn = document.getElementById('closeBetaModal');
-
-            function updateBetaCountdown() {
-                const startDate = new Date('2026-11-11T00:00:00Z');
-                const totalDays = 14;
-                const now = new Date();
-                const elapsedMs = now - startDate;
-                const elapsedDays = Math.floor(elapsedMs / (1000 * 60 * 60 * 24));
-                const daysRemaining = Math.max(0, totalDays - Math.max(0, elapsedDays));
-                const countElem = document.getElementById('betaDaysCount');
-                if (countElem) {
-                    countElem.textContent = daysRemaining;
-                }
-            }
-            updateBetaCountdown();
-
-            // Auto-show beta modal after 3 seconds
-            setTimeout(function() {
-                if (betaModal) {
-                    betaModal.classList.add('active');
-                }
-            }, 3000);
-
-            // Close button handler
-            if (closeBetaBtn) {
-                closeBetaBtn.addEventListener('click', function() {
-                    betaModal.classList.remove('active');
-                });
-            }
-
-            // Close when clicking outside the modal content
-            if (betaModal) {
-                betaModal.addEventListener('click', function(e) {
-                    if (e.target === betaModal) {
-                        betaModal.classList.remove('active');
-                    }
-                });
-            }
-
-            // Close on ESC key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && betaModal) {
-                    betaModal.classList.remove('active');
-                }
-            });
-        });
-
         // StateZerØ Image Reel Engine v3.0 — Smooth Interval Spin
         const targetSequence = ['/public/s.png', '/public/t.png', '/public/a.png', '/public/t.png', '/public/e.png', '/public/z.png', '/public/e.png', '/public/r.png', '/public/0.png'];
         const imagePool = ['/public/0.png', '/public/r.png', '/public/z.png', '/public/e.png', '/public/a.png', '/public/t.png', '/public/s.png'];
